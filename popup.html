@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Отлучатор 3000</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hdr">
+    <h1>Отлучатор 3000</h1>
+    <div class="status" id="status">Готов</div>
+  </header>
+
+  <main>
+    <section class="controls">
+      <button id="btn5" class="btn primary">5 минут</button>
+      <button id="btn10" class="btn primary">10 минут</button>
+    </section>
+
+    <section class="timer">
+      <div class="timer-display">
+        <span id="activeLabel">Таймер не запущен</span>
+        <span id="countdown" class="countdown">--:--</span>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="btnReport" class="btn">Создать отчёт</button>
+      <button id="btnCopy" class="btn">Скопировать отчёт</button>
+      <button id="btnExtend" class="btn">+5 минут</button>
+      <button id="btnStop" class="btn">Отменить таймер</button>
+      <button id="btnClear" class="btn danger">Очистить журнал</button>
+    </section>
+
+    <section class="report">
+      <textarea id="reportArea" rows="12" readonly placeholder="Здесь появится отчёт..."></textarea>
+      <div id="totalLine" class="total"></div>
+    </section>
+
+    <section class="graph-launch">
+      <div class="section-pill">Мой график</div>
+    </section>
+
+    <section class="graph-panel" id="graphPanel">
+      <div class="panel-head">
+        <div>
+          <h2>График на сегодня</h2>
+          <p class="muted" id="graphSummary">Укажите ссылку на Google Sheets и номер строки сотрудника. Нажмите «Обновить», чтобы подтянуть график на сегодня.</p>
+        </div>
+        <button id="btnGraphClose" class="btn ghost small" type="button">Скрыть</button>
+      </div>
+
+      <div id="graphBody">
+        <div class="graph-form">
+          <label class="field field-span-2">
+            <span>Ссылка на Google Sheets</span>
+            <input id="graphUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/..." />
+          </label>
+
+          <label class="field">
+            <span>Номер строки сотрудника</span>
+            <input id="graphEmployee" type="number" min="1" step="1" placeholder="Например: 9" />
+          </label>
+
+          <div class="field buttons-row">
+            <button id="btnGraphSave" class="btn primary">Сохранить</button>
+            <button id="btnGraphRefresh" class="btn warning">Обновить</button>
+            <button id="btnGraphOpenSource" class="btn">Открыть лист</button>
+          </div>
+        </div>
+
+        <div class="graph-meta">
+          <div class="meta-card">
+            <div class="meta-label">Следующее напоминание</div>
+            <div class="meta-value" id="graphNextReminder">—</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">Последнее обновление</div>
+            <div class="meta-value" id="graphUpdatedAt">—</div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span class="legend-item"><i class="swatch work"></i>Работа</span>
+          <span class="legend-item"><i class="swatch gray"></i>Серые часы</span>
+          <span class="legend-item"><i class="swatch break"></i>Обед</span>
+          <span class="legend-item"><i class="swatch off"></i>Пусто</span>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline" id="graphTimeline"></div>
+        </div>
+
+        <div class="intervals" id="graphIntervals"></div>
+      </div>
+    </section>
+  </main>
+
+  <audio id="sndWarn" preload="auto" src="sounds/warning.mp3"></audio>
+  <audio id="sndEnd" preload="auto" src="sounds/end.mp3"></audio>
+
+  <script src="popup.js"></script>
+</body>
+</html>

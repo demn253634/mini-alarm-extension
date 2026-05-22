@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Отлучатор 3000: 5/10 минут + отчёт",
+  "version": "1.4.2",
+  "description": "Мини-таймер на 5/10 минут с журналом отсутствий. Звук и уведомления работают даже при закрытом попапе. Есть «+5 минут», отмена, отчёт и просмотр графика.",
+  "icons": {
+    "16": "icon-128.png",
+    "48": "icon-128.png",
+    "128": "icon-128.png"
+  },
+  "action": {
+    "default_title": "Отлучатор 3000",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "offscreen",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://docs.google.com/*",
+    "https://docs.googleusercontent.com/*",
+    "https://*.googleusercontent.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}
